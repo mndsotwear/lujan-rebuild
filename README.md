@@ -13,6 +13,7 @@ stock and orders without touching code.
 ## 2. MVP scope
 
 ### Customer user stories
+
 - As a customer, I can browse a list of products.
 - As a customer, I can filter products by brand, category, color and size.
 - As a customer, I can open a product page and choose a variant.
@@ -24,12 +25,14 @@ stock and orders without touching code.
 - As a customer, I can see my past orders and their status.
 
 ### Admin user stories
+
 - As an admin, I can create, edit and soft-delete products, variants,
   brands and categories.
 - As an admin, I can update stock.
 - As an admin, I can see all orders and change their status.
 
 ## 3. Out of scope (for now)
+
 - Wholesale / B2B prices
 - Multiple currencies
 - Discount codes and coupons
@@ -39,22 +42,25 @@ stock and orders without touching code.
 - Online payment gateway (planned right after MVP: Zarinpal, using its sandbox)
 
 ## 4. Decisions
-| Decision | Choice | Why |
-|---|---|---|
-| Architecture | Next.js full-stack (App Router) | One codebase; common in job listings |
-| Database | PostgreSQL + Prisma 7 | Relational data, strong typing, migrations |
-| Money | Integer Toman (`Int`) | No floating-point errors; Toman has no decimals |
-| Currency | Toman only | Single market; multi-currency is out of scope |
-| Deleting products | Soft delete (`deletedAt`) | Old orders must keep their history |
-| Order prices | Snapshot in `order_items` | Price changes must not change past orders |
-| Login | Email + password **or** phone + SMS code | Phone login is standard for Iranian users; email suits international users |
-| Payment | Zarinpal, after MVP | Ship a working store first, then add payment |
-| UI language | Persian, right-to-left (RTL) | Target customers are Persian speakers; code, commits and docs stay in English |
+
+| Decision          | Choice                                   | Why                                                                           |
+| ----------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
+| Architecture      | Next.js full-stack (App Router)          | One codebase; common in job listings                                          |
+| Database          | PostgreSQL + Prisma 7                    | Relational data, strong typing, migrations                                    |
+| Money             | Integer Toman (`Int`)                    | No floating-point errors; Toman has no decimals                               |
+| Currency          | Toman only                               | Single market; multi-currency is out of scope                                 |
+| Deleting products | Soft delete (`deletedAt`)                | Old orders must keep their history                                            |
+| Order prices      | Snapshot in `order_items`                | Price changes must not change past orders                                     |
+| Login             | Email + password **or** phone + SMS code | Phone login is standard for Iranian users; email suits international users    |
+| Payment           | Zarinpal, after MVP                      | Ship a working store first, then add payment                                  |
+| UI language       | Persian, right-to-left (RTL)             | Target customers are Persian speakers; code, commits and docs stay in English |
 
 ## 5. Open questions
+
 - SMS provider for login codes (e.g. Kavenegar, SMS.ir)?
 
 ## 6. Getting started
+
 ```bash
 npm install
 cp .env.example .env        # then set DATABASE_URL
@@ -65,6 +71,7 @@ npm run dev
 ```
 
 ## 7. Roadmap
+
 - [x] Phase 0 — Requirements (this file)
 - [x] Phase 1 — Data model
 - [ ] Phase 2 — Tooling: Prettier, strict TypeScript, CI
