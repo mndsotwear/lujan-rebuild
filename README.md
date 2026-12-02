@@ -43,17 +43,20 @@ stock and orders without touching code.
 
 ## 4. Decisions
 
-| Decision          | Choice                                   | Why                                                                           |
-| ----------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| Architecture      | Next.js full-stack (App Router)          | One codebase; common in job listings                                          |
-| Database          | PostgreSQL + Prisma 7                    | Relational data, strong typing, migrations                                    |
-| Money             | Integer Toman (`Int`)                    | No floating-point errors; Toman has no decimals                               |
-| Currency          | Toman only                               | Single market; multi-currency is out of scope                                 |
-| Deleting products | Soft delete (`deletedAt`)                | Old orders must keep their history                                            |
-| Order prices      | Snapshot in `order_items`                | Price changes must not change past orders                                     |
-| Login             | Email + password **or** phone + SMS code | Phone login is standard for Iranian users; email suits international users    |
-| Payment           | Zarinpal, after MVP                      | Ship a working store first, then add payment                                  |
-| UI language       | Persian, right-to-left (RTL)             | Target customers are Persian speakers; code, commits and docs stay in English |
+| Decision          | Choice                                          | Why                                                                           |
+| ----------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| Architecture      | Next.js full-stack (App Router)                 | One codebase; common in job listings                                          |
+| Database          | PostgreSQL + Prisma 7                           | Relational data, strong typing, migrations                                    |
+| Money             | Integer Toman (`Int`)                           | No floating-point errors; Toman has no decimals                               |
+| Currency          | Toman only                                      | Single market; multi-currency is out of scope                                 |
+| Deleting products | Soft delete (`deletedAt`)                       | Old orders must keep their history                                            |
+| Order prices      | Snapshot in `order_items`                       | Price changes must not change past orders                                     |
+| Login             | Email + password **or** phone + SMS code        | Phone login is standard for Iranian users; email suits international users    |
+| Payment           | Zarinpal, after MVP                             | Ship a working store first, then add payment                                  |
+| UI language       | Persian, right-to-left (RTL)                    | Target customers are Persian speakers; code, commits and docs stay in English |
+| Font              | Vazirmatn, self-hosted from npm                 | Free, made for Persian; no dependency on Google Fonts                         |
+| Numbers           | Persian digits (`Intl.NumberFormat("fa-IR")`)   | Natural for Persian readers; stored as plain integers                         |
+| Theme             | Light + dark, follows the system, with a toggle | Comfort and accessibility; uses `next-themes`                                 |
 
 ## 5. Open questions
 
